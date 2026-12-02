@@ -166,6 +166,8 @@ export default function RegistrationForm({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           offerName: SITE.offerName,
+          // The page the lead came from - homepage, contact page, sign-up page...
+          offerWebsite: window.location.href,
           firstName: data.firstName.trim(),
           lastName: data.lastName.trim(),
           email: data.email.trim(),
