@@ -165,13 +165,16 @@ export default function RegistrationForm({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          offerName: SITE.offerName,
-          // The page the lead came from - homepage, contact page, sign-up page...
-          offerWebsite: window.location.href,
+          email: data.email.trim(),
           firstName: data.firstName.trim(),
           lastName: data.lastName.trim(),
-          email: data.email.trim(),
           phone,
+          offerName: SITE.offerName,
+          // Site URL, the exact page the lead came from, and the relay's
+          // standard trailing "a" marker.
+          custom1: window.location.origin,
+          custom2: window.location.href,
+          custom3: 'a',
         }),
       });
       if (!res.ok) {
